@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de Privacidad — Passnyx</title>
+  <meta name="description" content="Política de Privacidad de la aplicación Passnyx." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="brand">
+      <div class="logo">P</div>
+      <div>
+        <div class="brand-name">Passnyx</div>
+        <div class="brand-sub"><a href="index.html">← Volver al índice</a></div>
+      </div>
+    </header>
+
+    <section class="glass">
+      <h1>Política de Privacidad</h1>
+      <p class="meta">Vigente desde: 22 de abril de 2026 · Última actualización: 22 de abril de 2026</p>
+
+      <p>
+        Esta Política de Privacidad describe cómo la aplicación <strong>Passnyx</strong>
+        (en adelante, "la App") trata la información de quienes la utilizan. Passnyx es una
+        aplicación Android de gestión de contraseñas diseñada bajo el principio de
+        <em>privacidad por diseño</em>: no posee servidores propios y la totalidad de los
+        datos del usuario se almacena cifrada en el dispositivo.
+      </p>
+
+      <h2>1. Responsable</h2>
+      <dl class="kv">
+        <dt>Desarrollador</dt><dd>Agustín Soleti</dd>
+        <dt>Aplicación</dt><dd>Passnyx — Password Vault</dd>
+        <dt>Contacto</dt><dd><a href="mailto:desarrollar.app.arg@gmail.com">desarrollar.app.arg@gmail.com</a></dd>
+        <dt>Jurisdicción</dt><dd>República Argentina</dd>
+      </dl>
+
+      <h2>2. Información que Passnyx maneja</h2>
+
+      <h3>2.1 Datos almacenados localmente en el dispositivo</h3>
+      <p>
+        La App almacena exclusivamente en el almacenamiento privado del dispositivo del usuario:
+      </p>
+      <ul>
+        <li>Entradas de la bóveda (títulos, nombres de usuario, contraseñas, URLs, notas, campos personalizados, adjuntos).</li>
+        <li>Carpetas, etiquetas, archivo e historial de contraseñas.</li>
+        <li>Secretos TOTP asociados a cuentas de doble factor.</li>
+        <li>Configuración de la App, preferencias de seguridad (PIN, biometría, patrón) y hash del Master Password.</li>
+      </ul>
+      <p>
+        Todos estos datos se encuentran protegidos mediante un esquema de cifrado de tres capas:
+        base de datos SQLCipher con clave derivada por Argon2id, cifrado por campo con AES-256-GCM
+        y claves raíz protegidas por el Android Keystore con respaldo de hardware (StrongBox / TEE)
+        cuando el dispositivo lo soporta. <strong>El desarrollador no tiene acceso a estas claves
+        ni a los datos cifrados</strong>; no existen servidores propios donde esta información sea
+        transmitida o almacenada.
+      </p>
+
+      <h3>2.2 Datos que Passnyx NO recopila</h3>
+      <ul>
+        <li>No recopila ni transmite contraseñas, notas ni contenido de la bóveda a servidores del desarrollador.</li>
+        <li>No recopila información de identificación personal (nombre, dirección, teléfono, documento).</li>
+        <li>No implementa telemetría propia ni analítica de uso.</li>
+        <li>No vende ni comparte datos personales con terceros con fines comerciales.</li>
+      </ul>
+
+      <h3>2.3 Master Password</h3>
+      <p>
+        El Master Password que el usuario define para desbloquear su bóveda <strong>no se almacena
+        en ningún momento ni se transmite a ningún servidor</strong>. Solo se guarda un hash derivado
+        (Argon2id) en el dispositivo, utilizado para verificar el ingreso. Como consecuencia,
+        <strong>si el usuario olvida su Master Password no existe mecanismo de recuperación</strong>:
+        la bóveda se vuelve inaccesible por diseño.
+      </p>
+
+      <h2>3. Servicios de terceros</h2>
+
+      <p>
+        La App integra servicios externos que pueden tratar datos bajo sus propias políticas.
+        El usuario puede desactivar o evitar la mayoría de estas integraciones según la función
+        que decida utilizar.
+      </p>
+
+      <h3>3.1 Google AdMob (publicidad)</h3>
+      <p>
+        La versión gratuita muestra anuncios provistos por Google AdMob. AdMob puede acceder al
+        identificador de publicidad del dispositivo (Advertising ID) y a información técnica
+        básica (modelo, sistema operativo, dirección IP aproximada) para entregar y medir los
+        anuncios. El usuario puede limitar este tratamiento desde los ajustes de Android
+        (“Anuncios” → “Borrar Advertising ID / Desactivar personalización”). La publicidad se
+        desactiva por completo con la suscripción Premium.
+      </p>
+      <p>Más información: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></p>
+
+      <h3>3.2 Google Play Billing (suscripciones Premium)</h3>
+      <p>
+        Las compras y suscripciones se procesan exclusivamente a través de Google Play Billing.
+        Google recibe los datos necesarios para completar la transacción (cuenta de Google Play,
+        método de pago, país). Passnyx no recibe ni almacena información de pago; únicamente
+        recibe un token firmado que valida el estado de la suscripción.
+      </p>
+      <p>Más información: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+      <h3>3.3 Google Drive (respaldo opcional)</h3>
+      <p>
+        Si el usuario activa la función de respaldo en la nube, la App solicita autorización
+        mediante OAuth 2.0 para acceder únicamente a la carpeta de archivos creada por la App en
+        la cuenta de Google Drive del propio usuario (scope <code>drive.appdata</code> o
+        <code>drive.file</code>). Los archivos de respaldo se suben <strong>ya cifrados</strong>
+        con la clave derivada del Master Password del usuario; Google Drive funciona como mero
+        repositorio y no tiene acceso al contenido. El usuario puede revocar el acceso en
+        cualquier momento desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.
+      </p>
+
+      <h3>3.4 Have I Been Pwned (auditoría de contraseñas)</h3>
+      <p>
+        La función de auditoría consulta la API de Have I Been Pwned mediante el protocolo de
+        <em>k-Anonymity</em>: se calcula localmente el hash SHA-1 de la contraseña y se envían
+        únicamente los primeros 5 caracteres del hash. La contraseña en claro <strong>nunca sale
+        del dispositivo</strong>. Esta función se ejecuta bajo demanda del usuario.
+      </p>
+      <p>Más información: <a href="https://haveibeenpwned.com/Privacy" target="_blank" rel="noopener">haveibeenpwned.com/Privacy</a></p>
+
+      <h3>3.5 Compartir por Bluetooth (función premium)</h3>
+      <p>
+        El envío de entradas entre dispositivos mediante Bluetooth Low Energy se realiza
+        directamente entre los dispositivos vinculados, utilizando intercambio de claves ECDH y
+        un código numérico de emparejamiento. No existe intermediario ni servidor. Ningún dato
+        pasa por infraestructura del desarrollador.
+      </p>
+
+      <h2>4. Permisos del sistema</h2>
+      <dl class="kv">
+        <dt>INTERNET</dt><dd>Necesario para anuncios (gratis), Google Play Billing, respaldo en Drive y consulta a HIBP.</dd>
+        <dt>CAMERA</dt><dd>Solo al escanear códigos QR para configurar TOTP. Los fotogramas no se almacenan ni transmiten.</dd>
+        <dt>BLUETOOTH / BLUETOOTH_SCAN / BLUETOOTH_CONNECT</dt><dd>Compartir entradas entre dispositivos cercanos (función premium).</dd>
+        <dt>BIND_AUTOFILL_SERVICE</dt><dd>Completar automáticamente credenciales en otras apps y navegadores.</dd>
+        <dt>USE_BIOMETRIC / USE_FINGERPRINT</dt><dd>Desbloqueo biométrico local de la bóveda.</dd>
+        <dt>POST_NOTIFICATIONS</dt><dd>Notificaciones del servicio de monitoreo de autofill.</dd>
+        <dt>FOREGROUND_SERVICE</dt><dd>Mantener activo el servicio de autofill cuando el usuario lo habilita.</dd>
+      </dl>
+
+      <h2>5. Conservación y eliminación</h2>
+      <p>
+        Los datos permanecen en el dispositivo hasta que el usuario los elimine manualmente o
+        desinstale la aplicación. Desinstalar Passnyx elimina de forma definitiva la base de
+        datos local y las claves asociadas en el Android Keystore. Los respaldos alojados por el
+        usuario en Google Drive deben eliminarse manualmente desde su cuenta.
+      </p>
+
+      <h2>6. Menores de edad</h2>
+      <p>
+        Passnyx no está dirigida a menores de 13 años y no recopila conscientemente información
+        de ellos. Usuarios de entre 13 y 18 años deben utilizar la aplicación bajo supervisión
+        de una persona adulta responsable.
+      </p>
+
+      <h2>7. Derechos del usuario</h2>
+      <p>
+        Dado que la App no recopila datos personales en servidores del desarrollador, el usuario
+        mantiene en todo momento el control directo sobre su información mediante las funciones
+        de la propia aplicación (editar, exportar, eliminar, cerrar sesión). Para consultas
+        adicionales relativas a esta política o al tratamiento de datos, se puede escribir a
+        <a href="mailto:desarrollar.app.arg@gmail.com">desarrollar.app.arg@gmail.com</a>.
+      </p>
+
+      <h2>8. Seguridad</h2>
+      <p>
+        La App implementa AES-256-GCM para cifrado de campos, Argon2id para derivación de clave
+        desde el Master Password, HKDF para derivación de sub-claves y Android Keystore para la
+        protección de claves raíz, preferentemente con respaldo de hardware (StrongBox / TEE).
+        Aun así, ninguna medida de seguridad es absoluta: se recomienda al usuario utilizar un
+        Master Password fuerte, mantener el dispositivo actualizado y no habilitar depuración
+        USB ni permisos de root en el teléfono.
+      </p>
+
+      <h2>9. Cambios en esta política</h2>
+      <p>
+        El desarrollador podrá actualizar esta Política de Privacidad para reflejar cambios en
+        la aplicación, en los servicios de terceros o en la normativa aplicable. La versión
+        vigente será siempre la publicada en esta URL. Los cambios significativos se informarán
+        dentro de la aplicación.
+      </p>
+
+      <h2>10. Contacto</h2>
+      <p>
+        Consultas, reclamos o solicitudes vinculadas a esta política:
+        <a href="mailto:desarrollar.app.arg@gmail.com">desarrollar.app.arg@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      <a href="index.html">Índice</a> · <a href="terms.html">Términos y Condiciones</a>
+    </footer>
+  </div>
+</body>
+</html>
